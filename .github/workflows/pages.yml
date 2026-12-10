@@ -1,0 +1,44 @@
+name: Deploy VISTA research review
+run-name: Deploy VISTA research review
+
+on:
+  repository_dispatch:
+    types: [vista-review-ready]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vista-review-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: review-build
+          persist-credentials: false
+      - name: Record staged build identity
+        run: |
+          test -f site/index.html
+          test -f site/_framework/blazor.webassembly.js
+          commit="$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' site/build-info.json)"
+          printf 'Source build `%s`\n' "$commit" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed4e0febac5b3c0c03e # v4
