@@ -61,16 +61,6 @@ button.start { margin-top: 7px; }
     border: 1px solid #d5deed; border-radius: 11px; background: #e8ecf3; position: relative;
 }
 .stimulus-message { color: #364866; padding: 14px; text-align: center; }
-.outline {
-    position: absolute; width: clamp(94px, 24vw, 185px); aspect-ratio: 1; border: 4px solid #142342;
-    pointer-events: none;
-}
-.outline.circle { border-radius: 50%; }
-.outline.square { width: clamp(80px, 20vw, 155px); }
-.outline.triangle {
-    border: 0; background: #142342;
-    clip-path: polygon(evenodd, 50% 0, 100% 100%, 0 100%, 50% 0, 50% 6%, 4% 97%, 96% 97%, 50% 6%);
-}
 .stop-assessment { margin-top: 8px; }
 footer { margin-top: 22px; color: #52617c; font-size: 14px; line-height: 1.5; }
 footer code { overflow-wrap: anywhere; }
@@ -82,3 +72,11 @@ footer code { overflow-wrap: anywhere; }
   .module-art { height: 112px; }
   .assessment-layout .setup { grid-row: auto; }
 }
+
+.filter-picker { display: grid; gap: 8px; margin: 4px 0; padding: 10px; border: 1px solid #d5deed; border-radius: 9px; }
+.filter-picker legend { color: #52617c; font-size: 14px; font-weight: 700; padding: 0 4px; }
+.filter-picker p { margin: 0; }
+.setup input[type="number"] { width: 100%; min-height: 42px; padding: 8px 12px; font: inherit; color: inherit; border: 1px solid #b2bfd4; border-radius: 9px; }
+.check-control { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.shape-canvas { display: block; width: min(100%, 340px); aspect-ratio: 1; background: #000; }
+.stimulus.assessment-stimulus { background: #000; }

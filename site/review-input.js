@@ -35,3 +35,17 @@ export function detach(board) {
     listeners.observer.disconnect();
     attached.delete(board);
 }
+
+export function drawShapeStimulus(canvas, rgba) {
+    const pixels = new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, rgba.byteLength);
+    canvas.getContext("2d").putImageData(new ImageData(pixels, canvas.width, canvas.height), 0, 0);
+}
+
+export function downloadResearchRecord(filename, json) {
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
