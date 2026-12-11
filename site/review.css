@@ -80,3 +80,54 @@ footer code { overflow-wrap: anywhere; }
 .check-control { display: flex; align-items: center; gap: 8px; min-height: 36px; }
 .shape-canvas { display: block; width: min(100%, 340px); aspect-ratio: 1; background: #000; }
 .stimulus.assessment-stimulus { background: #000; }
+
+.module-equipment { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 6px; }
+.equipment-indicator {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px;
+    border: 1px solid #dce5f3; border-radius: 6px; background: #f2f5fb;
+    color: #364866; font-size: 12px; font-weight: 650; line-height: 1.3;
+}
+.touchscreen-icon {
+    position: relative; display: inline-block; width: 12px; height: 15px;
+    border: 1.5px solid currentColor; border-radius: 2px; flex: none;
+}
+.touchscreen-icon::after {
+    content: ""; position: absolute; bottom: 2px; left: 50%; translate: -50% 0;
+    width: 4px; height: 1px; background: currentColor; border-radius: 1px;
+}
+.anaglyph-glasses {
+    position: relative; display: inline-block; width: 25px; aspect-ratio: 3.54; flex: none;
+    background: #191919; border-radius: 1.4% 1.4% 0 0;
+    clip-path: polygon(0 0, 100% 0, 100% 64%, 99% 65%, 97% 65%, 96.5% 74%,
+        94% 82%, 89% 94%, 86% 100%, 63% 100%, 61% 98%, 58% 93%, 55% 84%,
+        53.5% 75%, 52% 68%, 50% 65%, 48% 68%, 46.5% 75%, 45% 84%,
+        42% 93%, 39% 98%, 37% 100%, 14% 100%, 11% 94%, 6% 82%, 3.5% 74%,
+        3% 65%, 1% 65%, 0 64%);
+}
+.anaglyph-lens { position: absolute; top: 13%; width: 32.4%; height: 71%; border-radius: 15% / 25%; }
+.anaglyph-lens-blue { left: 8.8%; background: #588abe; }
+.anaglyph-lens-red { right: 8.8%; background: #b54f57; }
+.assessment-equipment { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+.glasses-reminder {
+    position: fixed; z-index: 10; inset: 0; display: grid; place-items: center;
+    pointer-events: none; background: #f7f9fe; text-align: center;
+    animation: glasses-fade 3s ease both;
+}
+.glasses-reminder-content { animation: glasses-approach 3s cubic-bezier(.18, .65, .24, 1) both; }
+.glasses-reminder .anaglyph-glasses { width: min(93vw, 200vh); display: block; margin-inline: auto; }
+.glasses-reminder p { margin: clamp(12px, 3vw, 34px) 12px 0; font-size: clamp(18px, 3.5vw, 44px); font-weight: 750; }
+@keyframes glasses-approach {
+    0% { transform: perspective(900px) translateZ(-1200px) scale(.28); }
+    55%, 100% { transform: perspective(900px) translateZ(0) scale(1); }
+}
+@keyframes glasses-fade {
+    0% { opacity: 0; }
+    15%, 68% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .glasses-reminder { display: none; animation: none; } }
+
+.setup .mode-reminder {
+    margin: 0; padding: 8px 10px; border-radius: 6px;
+    background: #eef3ff; color: #364866; font-size: 13px;
+}
