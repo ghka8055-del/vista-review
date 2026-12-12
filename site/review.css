@@ -131,3 +131,72 @@ footer code { overflow-wrap: anywhere; }
     margin: 0; padding: 8px 10px; border-radius: 6px;
     background: #eef3ff; color: #364866; font-size: 13px;
 }
+
+.module-art.fishing { background: #dceffa; }
+.fishing.module-art span { width: 65px; height: 36px; background: #26729e; border-radius: 52%; }
+.fishing.module-art span:nth-child(1) { transform: translate(-25px, 5px); }
+.fishing.module-art span:nth-child(2) { width: 22px; height: 29px; border-radius: 25%; transform: translate(-61px, 5px) rotate(45deg); }
+.fishing.module-art span:nth-child(3) { width: 37px; height: 20px; background: #529991; transform: translate(45px, -14px); }
+.fishing-review { max-width: none; padding-inline: 0; }
+.fishing-review > header, .fishing-review > footer, .fishing-review .review-navigation, .fishing-layout .setup {
+    margin-inline: clamp(16px, 4vw, 54px);
+}
+.fishing-layout { grid-template-columns: 1fr; }
+.fishing-layout .setup { grid-row: 1; }
+.fishing-layout .setup[hidden] { display: none; }
+.fishing-layout .play { position: relative; border: 0; border-radius: 0; padding: 0; }
+.fishing-layout .metrics, .fishing-layout .controls {
+    position: absolute; top: 8px; z-index: 2; margin: 0;
+}
+.fishing-layout .metrics { left: 12px; gap: 6px 12px; flex-wrap: wrap; max-width: 30%; color: #142342; }
+.fishing-layout .controls { right: 12px; gap: 6px; }
+.fishing-layout .controls button { font-size: 13px; min-height: 32px; padding: 4px 8px; }
+.fishing-layout [data-testid="response-times"] { margin-inline: 16px; }
+.fishing-board { aspect-ratio: auto; height: 100svh; border-radius: 0; container-type: size; }
+.fishing-layout .play.fishing-active {
+    position: fixed; z-index: 10; top: var(--viewport-top, 0); left: var(--viewport-left, 0);
+    width: var(--viewport-width, 100%); height: var(--viewport-height, 100dvh);
+}
+.fishing-active .fishing-board { height: 100%; }
+.fishing-active .metrics, .fishing-active .controls { top: max(8px, env(safe-area-inset-top)); }
+.fishing-active .metrics { left: max(12px, env(safe-area-inset-left)); }
+.fishing-active .controls { right: max(12px, env(safe-area-inset-right)); }
+.fishing-board .board-status { inset: 10% 0 0; }
+.fishing-board .board-status-content { display: grid; justify-items: center; gap: 8px; max-width: min(100%, 36rem); }
+.fishing-board .board-status-content p { margin-block: 4px; line-height: 1.5; }
+.fishing-surface {
+    position: absolute; inset: 0 0 auto; height: 10%; pointer-events: none;
+    background: linear-gradient(to bottom, #c3e8fd 0 77%, #79afca 77% 93%, #3a6f89 93%);
+}
+.fishing-boat {
+    position: absolute; left: 47%; bottom: 12%; width: 72px; height: 16px;
+    background: #9d5b39; border-top: 4px solid #fff1d8; border-radius: 0 0 48% 34%;
+}
+.fisher {
+    position: absolute; width: 11px; height: 16px; left: 32px; bottom: 100%;
+    background: #234967; border-radius: 4px 4px 1px 1px;
+}
+.fisher::before {
+    content: ""; position: absolute; width: 10px; height: 9px; left: 0; top: -7px;
+    background: #d5a475; border-radius: 50%; border-top: 3px solid #624c38;
+}
+.fisher i { position: absolute; width: 13px; height: 4px; left: 6px; top: 6px; background: inherit; transform: rotate(-12deg); border-radius: 2px; }
+.fishing-rod {
+    position: absolute; left: 48px; bottom: calc(100% + 7px); width: 47px; height: 2px;
+    background: #27384a; transform: rotate(-24deg); transform-origin: left center;
+}
+.fishing-rod::after {
+    content: ""; position: absolute; right: 0; top: 0; width: 14px; height: 20px;
+    border-right: 1px solid #42657c; border-radius: 0 44% 25% 0; transform-origin: right top; transform: rotate(24deg);
+}
+@media (max-height: 550px) { .fishing-boat { scale: .72; transform-origin: 50% 100%; } }
+.fishing-rod.casting { animation: cast-rod .6s ease-in-out; }
+@keyframes cast-rod { 0% { transform: rotate(-78deg); } 70% { transform: rotate(2deg); } 100% { transform: rotate(-24deg); } }
+.swimmer {
+    pointer-events: none; position: absolute; transform: translate(-50%, -50%);
+    max-width: var(--swimmer-fallback); max-width: var(--swimmer-limit);
+    animation: swimmer-expire var(--lifetime) steps(1, end) forwards;
+}
+.swimmer-detail { position: absolute; inset: 0; background: var(--play-background); }
+@keyframes swimmer-expire { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .fishing-rod.casting { animation: none; } }

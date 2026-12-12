@@ -9,19 +9,48 @@ export function attach(board, app) {
     };
     const blur = () => app.invokeMethodAsync("Interrupt", "Window lost focus");
     const visibility = () => { if (document.hidden) blur(); };
+    const fishing = board.classList.contains("fishing-board");
+    const play = board.parentElement;
+    const viewport = window.visualViewport;
+    const fitViewport = () => {
+        if (!viewport) return;
+        play.style.setProperty("--viewport-width", `${viewport.width}px`);
+        play.style.setProperty("--viewport-height", `${viewport.height}px`);
+        play.style.setProperty("--viewport-left", `${viewport.offsetLeft}px`);
+        play.style.setProperty("--viewport-top", `${viewport.offsetTop}px`);
+    };
+    if (fishing) {
+        fitViewport();
+        viewport?.addEventListener("resize", fitViewport);
+        viewport?.addEventListener("scroll", fitViewport);
+    }
     let size = board.getBoundingClientRect();
+    let immersive = false;
+    const markPlayfield = () => {
+        size = board.getBoundingClientRect();
+        immersive = play.classList.contains("fishing-active");
+    };
     const observer = new ResizeObserver(() => {
         const next = board.getBoundingClientRect();
-        if (size.width !== next.width || size.height !== next.height)
-            app.invokeMethodAsync("Interrupt", "Play area resized");
+        const nextImmersive = play.classList.contains("fishing-active");
+        const resized = fishing
+            ? immersive && nextImmersive && Math.abs(size.width - next.width) > 1
+            : size.width !== next.width || size.height !== next.height;
         size = next;
+        immersive = nextImmersive;
+        if (resized) app.invokeMethodAsync("Interrupt", "Play area resized");
     });
     observer.observe(board);
     board.addEventListener("pointerdown", pointer);
     window.addEventListener("blur", blur);
     document.addEventListener("visibilitychange", visibility);
-    attached.set(board, { pointer, blur, visibility, observer });
+    attached.set(board, { pointer, blur, visibility, observer, viewport: fishing ? viewport : null, fitViewport, markPlayfield });
     return navigator.maxTouchPoints > 0;
+}
+
+export function revealBoard(board) {
+    attached.get(board)?.markPlayfield();
+    board.focus({ preventScroll: true });
 }
 
 export function detach(board) {
@@ -31,6 +60,8 @@ export function detach(board) {
     window.removeEventListener("blur", listeners.blur);
     document.removeEventListener("visibilitychange", listeners.visibility);
     listeners.observer.disconnect();
+    listeners.viewport?.removeEventListener("resize", listeners.fitViewport);
+    listeners.viewport?.removeEventListener("scroll", listeners.fitViewport);
     attached.delete(board);
 }
 
